@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW">
+
+<head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap"
+                rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+                rel="stylesheet" />
+        <script id="tailwind-config">
+                tailwind.config = {
+                        darkMode: "class",
+                        theme: {
+                                extend: {
+                                        "colors": {
+                                                "on-tertiary": "#ffffff",
+                                                "surface-container-high": "#eae7e7",
+                                                "primary": "#8f0300",
+                                                "surface-tint": "#b62315",
+                                                "on-primary-fixed": "#410100",
+                                                "on-primary-fixed-variant": "#930400",
+                                                "on-secondary": "#ffffff",
+                                                "secondary-container": "#fe7f3a",
+                                                "surface-variant": "#e4e2e1",
+                                                "on-surface": "#1b1c1c",
+                                                "surface": "#fcf9f8",
+                                                "on-surface-variant": "#5b403c",
+                                                "on-tertiary-fixed-variant": "#494644",
+                                                "on-error-container": "#93000a",
+                                                "error-container": "#ffdad6",
+                                                "surface-container": "#f0eded",
+                                                "on-secondary-container": "#652600",
+                                                "tertiary-container": "#5f5c5a",
+                                                "error": "#ba1a1a",
+                                                "secondary": "#a04100",
+                                                "primary-fixed": "#ffdad4",
+                                                "outline-variant": "#e3beb8",
+                                                "surface-container-highest": "#e4e2e1",
+                                                "on-tertiary-container": "#dad5d2",
+                                                "primary-container": "#b32113",
+                                                "surface-container-low": "#f6f3f2",
+                                                "on-background": "#1b1c1c",
+                                                "tertiary-fixed": "#e7e1de",
+                                                "tertiary-fixed-dim": "#cbc5c3",
+                                                "inverse-primary": "#ffb4a8",
+                                                "on-error": "#ffffff",
+                                                "secondary-fixed": "#ffdbcc",
+                                                "background": "#fcf9f8",
+                                                "inverse-on-surface": "#f3f0f0",
+                                                "on-primary": "#ffffff",
+                                                "surface-dim": "#dcd9d9",
+                                                "inverse-surface": "#303030",
+                                                "on-secondary-fixed-variant": "#7a3000",
+                                                "on-secondary-fixed": "#351000",
+                                                "surface-container-lowest": "#ffffff",
+                                                "outline": "#8f706b",
+                                                "tertiary": "#474443",
+                                                "on-primary-container": "#ffc8bf",
+                                                "surface-bright": "#fcf9f8",
+                                                "on-tertiary-fixed": "#1d1b1a",
+                                                "secondary-fixed-dim": "#ffb693",
+                                                "primary-fixed-dim": "#ffb4a8"
+                                        },
+                                        "borderRadius": {
+                                                "DEFAULT": "0.125rem",
+                                                "lg": "0.25rem",
+                                                "xl": "0.5rem",
+                                                "full": "0.75rem"
+                                        },
+                                        "spacing": {
+                                                "margin": "64px",
+                                                "gutter": "24px",
+                                                "unit": "8px",
+                                                "container-max": "1280px"
+                                        },
+                                        "fontFamily": {
+                                                "body-lg": ["Work Sans"],
+                                                "headline-md": ["Noto Serif TC"],
+                                                "headline-xl": ["Noto Serif TC"],
+                                                "body-md": ["Work Sans"],
+                                                "label-sm": ["Work Sans"],
+                                                "headline-lg": ["Noto Serif TC"]
+                                        },
+                                        "fontSize": {
+                                                "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                                                "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                                                "headline-xl": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                                                "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                                                "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                                                "headline-lg": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }]
+                                        }
+                                },
+                        },
+                }
+        </script>
+        <style>
+                .material-symbols-outlined {
+                        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+                }
+
+                .hero-gradient {
+                        background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5));
+                }
+        </style>
+</head>
+
+<body
+        class="bg-background text-on-background font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
+        <!-- TopAppBar -->
+        <header class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-zinc-100">
+                <div class="flex justify-between items-center max-w-7xl mx-auto px-6 h-20">
+                        <div class="flex items-center">
+                                <span
+                                        class="text-2xl font-headline-xl text-primary border-l-[3px] border-primary pl-3">慶雙囍重慶小麵</span>
+                        </div>
+                        <nav class="hidden md:flex gap-8 items-center">
+                                <a class="text-primary border-b-2 border-primary pb-1 font-bold font-body-md transition-colors duration-200"
+                                        href="#">About</a>
+                                <a class="text-zinc-600 font-medium font-body-md hover:text-primary transition-colors duration-200"
+                                        href="#">Menu</a>
+                                <a class="text-zinc-600 font-medium font-body-md hover:text-primary transition-colors duration-200"
+                                        href="#">Location</a>
+                                <button
+                                        class="bg-primary text-on-primary px-6 py-2.5 rounded-lg font-headline-md text-sm scale-100 active:scale-95 transition-transform">Order
+                                        Now</button>
+                        </nav>
+                </div>
+        </header>
+        <main class="pt-20">
+                <!-- Hero Section -->
+                <section class="relative h-[819px] w-full overflow-hidden">
+                        <div class="absolute inset-0 hero-gradient z-10"></div>
+                        <img alt="Authentic Chongqing Noodles" class="absolute inset-0 w-full h-full object-cover"
+                                src="https://lh3.googleusercontent.com/aida/ADBb0ujU7fechE7A6t_ab4by8TVbiDNeYfwSOeNlmcMholAsmaLL8TXzEk_X-faJH6qZu-9FgJb7N6osMF5NQgQMUeE0yMsGuLeNEKLTKWPR9OwPtX0hCSwnGiKxY5lR8z1duDSpgDtrZDbgXZZtyP3A1qSjMVPH7FsdoVKPABoiwLkgKm6FTek2BicrT-_xTmDEDoAPOUECaKHJW8vhi2FyQvEcaAVpOlrhJhJNlxux5bLO0DzA1Q3wHtijOQVLSywnM1MsNN58tSEBFw" />
+                        <div class="relative z-20 h-full flex flex-col justify-center items-center text-center px-6">
+                                <div class="flex items-center gap-2 mb-4">
+                                        <div class="h-[2px] w-8 bg-secondary-container"></div>
+                                        <span class="text-on-primary font-label-sm tracking-[0.2em] uppercase">Authentic
+                                                Chongqing Cuisine</span>
+                                        <div class="h-[2px] w-8 bg-secondary-container"></div>
+                                </div>
+                                <!-- Updated Title Color and Size (+5 levels: 5xl -> 9xl or similar custom size) -->
+                                <h1 class="text-white font-headline-xl text-4xl md:text-7xl mb-8 max-w-5xl">朝陽科大周邊美食推薦
+                                </h1>
+                                <!-- Updated Gray Text Size (+3 levels: body-lg -> approx text-3xl) -->
+                                <p class="text-white/95 text-xl md:text-2xl font-body-lg max-w-3xl leading-relaxed">
+                                        熱情辛辣的靈魂，在每一碗熱騰騰的小麵與酸辣粉中綻放。</p>
+                        </div>
+                </section>
+                <!-- Feature Section -->
+                <section class="max-w-7xl mx-auto px-6 py-24">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                                <div class="relative group">
+                                        <div
+                                                class="absolute -inset-4 bg-primary/5 rounded-2xl transition-all group-hover:bg-primary/10">
+                                        </div>
+                                        <img alt="Cooking spices"
+                                                class="relative rounded-lg shadow-xl w-full aspect-square object-cover"
+                                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYrg77TH_RKG5vg-KVHfFHMG7NKQ3rNsLOarAiIcJw-OTwqNyzPq9kDaxmBDvXlimRE7YJS71aM_m-451VS2-aWgCbmqxeI-tR8zalSzlH56VcpFoKpxegAzAg_Y6nYUxz-MA8KfBUuZTPmYtJEfPdwv4CTDm5sbDOzCp0HuFmFJ0nQJeFxJOae5q1QQ1HMOigmNZU4ORZZoaXs4MgB1EYvp6LZA_31TaV7gCWgAIy5uX-nQ4gMgeE-pvupYIA3cmCfNhirXvBiL4" />
+                                </div>
+                                <div class="flex flex-col">
+                                        <div class="flex items-center mb-6">
+                                                <div class="w-1 h-12 bg-primary mr-6"></div>
+                                                <!-- Updated Heading Color and Size -->
+                                                <h2 class="font-headline-lg text-[#B32113] text-2xl md:text-3xl">
+                                                        匠心傳承・麻辣鮮香</h2>
+                                        </div>
+                                        <!-- Updated Body Text Size -->
+                                        <p
+                                                class="text-xl md:text-2xl font-body-lg text-on-surface-variant leading-relaxed mb-10">
+                                                標榜道地重慶風味，湯頭採用多種辛香料熬煮，辣度與麻度層次分明。店內酸辣粉口感極Ｑ彈，吸飽湯汁後非常過癮。
+                                        </p>
+                                        <div class="grid grid-cols-2 gap-4">
+                                                <div class="p-4 bg-surface-container rounded-lg">
+                                                        <span class="material-symbols-outlined text-primary mb-2"
+                                                                data-icon="restaurant">restaurant</span>
+                                                        <h4 class="font-headline-md text-base mb-1">精選辛香</h4>
+                                                        <p class="text-sm font-body-md text-zinc-500">源自重慶的辣椒與花椒</p>
+                                                </div>
+                                                <div class="p-4 bg-surface-container rounded-lg">
+                                                        <span class="material-symbols-outlined text-primary mb-2"
+                                                                data-icon="water_drop">water_drop</span>
+                                                        <h4 class="font-headline-md text-base mb-1">慢火熬煮</h4>
+                                                        <p class="text-sm font-body-md text-zinc-500">長達八小時的高湯基底</p>
+                                                </div>
+                                        </div>
+                                </div>
+                        </div>
+                </section>
+                <!-- Menu Section (Bento Grid Style) -->
+                <section class="bg-surface-container-low py-24">
+                        <div class="max-w-7xl mx-auto px-6">
+                                <div class="text-center mb-16">
+                                        <!-- Updated Heading Color and Size -->
+                                        <h2 class="font-headline-lg text-[#B32113] mb-6 text-2xl md:text-3xl">人氣菜單精選
+                                        </h2>
+                                        <!-- Updated Gray Text Size -->
+                                        <p class="text-xl md:text-2xl font-body-md text-zinc-500">
+                                                精心準備的每一道料理，都代表著對味蕾的極致追求</p>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-auto md:h-[600px]">
+                                        <!-- Main Feature: 酸辣粉 -->
+                                        <div
+                                                class="md:col-span-8 group relative overflow-hidden rounded-lg bg-white shadow-sm border border-zinc-100 hover:shadow-2xl transition-all duration-500 cursor-pointer">
+                                                <img alt="重慶酸辣粉"
+                                                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                                        src="https://lh3.googleusercontent.com/aida/ADBb0ugYZ0HbtDYnwgzQHz5C81dOjp88AI_NS_mbgxj3i77aMtZWNncU9w0PCniY0ithdOzxmcEfejOb-H4tMEnrVRKDywNRMK2MQP47n3RucEJkinnEM-iceYNeu7mR22K_sV6LB-0t2pKNnqU7nyENPw4IO7LvJaIK3-yG3ofpa0impkZ99y4XNegX--nw6wwGA-cdyJmSzXdPzIAoTNboaR-OLAMnCauDBk0c1dEC9sNSjyAk6waUemyGjGPugdJsOkQ_5mKLBy8HdA" />
+                                                <div
+                                                        class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent">
+                                                </div>
+                                                <div class="absolute bottom-0 left-0 p-8">
+                                                        <span
+                                                                class="inline-block px-3 py-1 bg-secondary-container text-on-secondary-container font-label-sm rounded-full mb-4">店長推薦</span>
+                                                        <h3 class="text-white font-headline-xl text-3xl mb-2">重慶酸辣粉</h3>
+                                                        <p class="text-white/80 font-body-md max-w-md">
+                                                                口感極Ｑ彈的手工粉條，吸飽紅油湯汁，酸辣開胃，每一口都是驚喜。</p>
+                                                </div>
+                                        </div>
+                                        <!-- Side Column: 小麵 & 小吃 -->
+                                        <div class="md:col-span-4 flex flex-col gap-6">
+                                                <div
+                                                        class="h-1/2 group relative overflow-hidden rounded-lg bg-white shadow-sm border border-zinc-100 hover:shadow-xl transition-all duration-500 cursor-pointer">
+                                                        <img alt="重慶小麵"
+                                                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                                                src="https://lh3.googleusercontent.com/aida/ADBb0uiBtZt7ea-wN7eIOBRv3fvVDsDcfZ1-h7mZUWvPip_Br0-LidhxQpC3shw83iLFdP7x-gGZ1Gw22Qc1qK8q6pv9qJaHXBCkhNwyZVh5CWDJ7EAYw1FFiq0OKuf6VFRPNxm5PZC0YEuRunAsekpNYF6wdeAJyuJelo4c3QaBYYSkOBP3aE_LdLmncBI1qx6-V4J5q58UWIa8RCxWNomk5-dfrulqAeeV_pDUlkrMxxxHdBrGt-6wrD2mQB9l0GXUSofTJTkcQO-r0Q" />
+                                                        <div
+                                                                class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors">
+                                                        </div>
+                                                        <div
+                                                                class="absolute inset-0 flex flex-col justify-center items-center text-center p-6">
+                                                                <h3 class="text-white font-headline-md text-2xl mb-2">
+                                                                        重慶小麵</h3>
+                                                                <div class="w-12 h-0.5 bg-secondary-container"></div>
+                                                        </div>
+                                                </div>
+                                                <div
+                                                        class="h-1/2 group relative overflow-hidden rounded-lg bg-white shadow-sm border border-zinc-100 hover:shadow-xl transition-all duration-500 cursor-pointer">
+                                                        <img alt="特色小吃"
+                                                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                                                src="https://lh3.googleusercontent.com/aida/ADBb0uhiQnFAcIrir2sqoCBkYIxZ5D6J4E444Y7a2VE5SSWpzCbKUEqZKq_2XFlqPpHA82oRE5UpAQ0T_jbKzn7zGZwPMJ15IN4wOlosoRJ9kdAhGPMC2eMq25sYBV90rww1Txd17XrhqKXi1xQP9n03CB9_btO_TefipUHFybQgQN8deLG3R1cbulvrwL4lQLPaUyVTE87DoB7p5SiqbVSUGvdTJ2SptOCOoKPZM6P4tq4XWjTkMp5pE513XgHS3Aj1rFUvfQy0cZw2cg" />
+                                                        <div
+                                                                class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors">
+                                                        </div>
+                                                        <div
+                                                                class="absolute inset-0 flex flex-col justify-center items-center text-center p-6">
+                                                                <h3 class="text-white font-headline-md text-2xl mb-2">
+                                                                        特色小吃</h3>
+                                                                <div class="w-12 h-0.5 bg-secondary-container"></div>
+                                                        </div>
+                                                </div>
+                                        </div>
+                                </div>
+                        </div>
+                </section>
+                <!-- Detailed Menu Section -->
+                <section class="bg-surface py-24">
+                        <div class="max-w-7xl mx-auto px-6">
+                                <div class="text-center mb-16">
+                                        <div class="flex items-center justify-center gap-4 mb-4">
+                                                <div class="h-px w-12 bg-primary"></div>
+                                                <!-- Updated Heading Color and Size -->
+                                                <h2 class="font-headline-lg text-[#B32113] text-2xl md:text-3xl">[ 菜單 ]
+                                                </h2>
+                                                <div class="h-px w-12 bg-primary"></div>
+                                        </div>
+                                        <!-- Updated Gray Text Size -->
+                                        <p class="text-xl md:text-2xl font-body-md text-zinc-500">多樣化的選擇，滿足您對重慶風味的所有想像
+                                        </p>
+                                </div>
+                                <div class="relative max-w-5xl mx-auto bg-white p-4 md:p-8 rounded-xl shadow-xl">
+                                        <img alt="店內完整菜單" class="w-full h-auto rounded-lg"
+                                                src="https://lh3.googleusercontent.com/aida/ADBb0ujvkd-XjdKc8qKNjKOnloRWhhspv4ncmlWxSbv1fFwd2L_kp8IzCXZvmmzKQOec_1GJxyC1eGUf8Pf-3j0a8_UWUZweQQJ5T697UgzsBxnF3IBh3UnmYXl1iLZPzCPJk5EovZEvLmnwQHElZ-xvztzanINfFT941bITi2eupyl7irNWiev44KOFcD27K54nmOaHIK_qoUztMBOHpJifyJBy1_qhYeMtdLftpPaeuK_gldA3vPss4OI7v9Xi-k3GNYCexg20SrKrwg" />
+                                </div>
+                        </div>
+                </section>
+                <!-- Info & Map Section -->
+                <section class="max-w-7xl mx-auto px-6 py-24">
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+                                <div class="lg:col-span-1 space-y-8">
+                                        <div>
+                                                <div class="flex items-center mb-6">
+                                                        <div class="w-1 h-8 bg-primary mr-4"></div>
+                                                        <!-- Updated Heading Color and Size -->
+                                                        <h2
+                                                                class="font-headline-lg text-[#B32113] text-2xl md:text-3xl">
+                                                                門店資訊</h2>
+                                                </div>
+                                                <div class="space-y-6">
+                                                        <div class="flex gap-4">
+                                                                <span class="material-symbols-outlined text-primary"
+                                                                        data-icon="location_on">location_on</span>
+                                                                <div>
+                                                                        <h4
+                                                                                class="font-headline-md text-sm text-zinc-400 uppercase tracking-widest mb-1">
+                                                                                地址</h4>
+                                                                        <p class="font-body-md text-on-surface">
+                                                                                412臺中市大里區塗城路336號</p>
+                                                                </div>
+                                                        </div>
+                                                        <div class="flex gap-4">
+                                                                <span class="material-symbols-outlined text-primary"
+                                                                        data-icon="phone">phone</span>
+                                                                <div>
+                                                                        <h4
+                                                                                class="font-headline-md text-sm text-zinc-400 uppercase tracking-widest mb-1">
+                                                                                聯絡電話</h4>
+                                                                        <p class="font-body-md text-on-surface">
+                                                                                0958-666-366</p>
+                                                                </div>
+                                                        </div>
+                                                        <div class="flex gap-4">
+                                                                <span class="material-symbols-outlined text-primary"
+                                                                        data-icon="schedule">schedule</span>
+                                                                <div>
+                                                                        <h4
+                                                                                class="font-headline-md text-sm text-zinc-400 uppercase tracking-widest mb-1">
+                                                                                營業時間</h4>
+                                                                        <p class="font-body-md text-on-surface">
+                                                                                11:00–21:00 (每日)</p>
+                                                                </div>
+                                                        </div>
+                                                </div>
+                                        </div>
+                                        <a href="https://maps.app.goo.gl/8R6nD28EsMhcxYcz5" target="_blank"
+                                                class="block w-full py-4 border border-primary text-center text-primary font-headline-md rounded hover:bg-primary hover:text-white transition-colors duration-300">
+                                                立即導航
+                                        </a>
+                                </div>
+                                <div
+                                        class="lg:col-span-2 h-[450px] bg-zinc-200 rounded-lg overflow-hidden relative shadow-inner">
+                                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3642.3966465434153!2d120.7028769!3d24.0879498!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x34693dbfb814297b%3A0xe9238d9bfaed8dee!2z5oW26p2M5囍6YeN5oW25bCP6bq16YW46L6j57KJIOacgOW⼗IOm7numaneaZgumWk-WIsDIwOjUw!5e0!3m2!1szh-TW!2stw!4v1713929940000!5m2!1szh-TW!2stw"
+                                                width="100%" height="100%" style="border:0;" allowfullscreen=""
+                                                loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                                </div>
+                        </div>
+                </section>
+        </main>
+        <!-- Footer -->
+        <footer class="bg-zinc-50 border-t border-zinc-200 w-full py-16 mt-16">
+                <div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-3 gap-12 text-left">
+                        <div>
+                                <h2 class="text-xl font-headline-xl font-bold text-zinc-900 mb-4">慶雙囍重慶小麵</h2>
+                                <p class="font-body-md text-zinc-500 leading-relaxed">
+                                        致力於為顧客提供最正宗的重慶味道，嚴選食材，堅持匠心。在朝陽科大周邊，我們是您溫暖且熱辣的味蕾依靠。
+                                </p>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                                <h4 class="font-headline-md text-sm text-zinc-900 mb-2">聯絡我們</h4>
+                                <p class="font-body-md text-zinc-500">Address: 412臺中市大里區塗城路336號</p>
+                                <p class="font-body-md text-zinc-500">Phone: 0958-666-366</p>
+                                <p class="font-body-md text-zinc-500">Hours: Mon-Sun 11:00 - 21:00</p>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                                <h4 class="font-headline-md text-sm text-zinc-900 mb-2">追蹤我們</h4>
+                                <div class="flex gap-4">
+                                        <a class="text-zinc-400 hover:text-primary transition-colors" href="#"><span
+                                                        class="material-symbols-outlined"
+                                                        data-icon="facebook">social_leaderboard</span></a>
+                                        <a class="text-zinc-400 hover:text-primary transition-colors" href="#"><span
+                                                        class="material-symbols-outlined"
+                                                        data-icon="share">share</span></a>
+                                        <a class="text-zinc-400 hover:text-primary transition-colors" href="#"><span
+                                                        class="material-symbols-outlined"
+                                                        data-icon="chat">chat</span></a>
+                                </div>
+                        </div>
+                </div>
+                <div class="max-w-7xl mx-auto px-8 mt-12 pt-8 border-t border-zinc-200">
+                        <p class="font-body-md text-sm text-zinc-400">© 2024 慶雙囍重慶小麵酸辣粉. Authentic Chongqing Cuisine.
+                        </p>
+                </div>
+        </footer>
+</body>
+
+</html>
